@@ -1,5 +1,5 @@
 /* Personagens em SVG (definições). Cada um vira window.RIGS[nome] e anima com o Rig2 (mesmos gestos, andar, fala e expressões).
- * O personagem principal entra aqui como "principal_svg" na etapa /anim-personagem.
+ * O personagem principal entra aqui como "principal_svg" na etapa $anim-personagem.
  * Campos: pele (clara | media | morena | escura | "#hex"), cabelo {estilo, cor}, olhos_cor, sobrancelha_cor,
  *   roupa {tipo: camiseta|blusa|social|terno|jaleco|vestido, cor, manga: curta|longa, gravata, cracha},
  *   calca {tipo: calca|saia|shorts, cor}, sapato {tipo: social|tenis|sapatilha, cor},

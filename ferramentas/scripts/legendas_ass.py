@@ -6,7 +6,7 @@ Uso: legendas_ass.py <pasta> [--palavras 3] [--fonte Nunito] [--tam 64] [--cor F
 - Tempo de cada palavra: narração de cada cena + o início da cena na narração completa (bloco narracao.completa).
 - --largura/--altura: tamanho do video (padrao 1920x1080; Shorts: 1080x1920).
 - --y: altura da linha (em pixels do video), para não cobrir personagem nem infográfico.
-Grava _CLAUDE/legendas/legendas_vNN.ass (versão nova).
+Grava _CODEX/legendas/legendas_vNN.ass (versão nova).
 """
 import argparse, json, os, re
 
@@ -35,7 +35,7 @@ def main():
     ap.add_argument('--destaque', default=None)  # uma cor so (referencia aprovada): so a palavra falada acende, com zoom suave; as outras na cor normal
     a = ap.parse_args()
     X = a.x if a.x is not None else a.largura // 2
-    pj = json.load(open(os.path.join(a.pasta, '_CLAUDE', 'projeto.json'), encoding='utf-8'))
+    pj = json.load(open(os.path.join(a.pasta, '_CODEX', 'projeto.json'), encoding='utf-8'))
     comp = pj['narracao']['completa']['cenas']
     blocos = []
     for cid, n in pj['narracao']['cenas'].items():
@@ -118,7 +118,7 @@ Style: Leg,{a.fonte},{a.tam},&H00{a.cor[4:6]}{a.cor[2:4]}{a.cor[0:2]},&H000000FF
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-    d = os.path.join(a.pasta, '_CLAUDE', 'legendas'); os.makedirs(d, exist_ok=True)
+    d = os.path.join(a.pasta, '_CODEX', 'legendas'); os.makedirs(d, exist_ok=True)
     v = 1
     while os.path.exists(os.path.join(d, f'legendas_v{v:02d}.ass')):
         v += 1

@@ -1,0 +1,106 @@
+{
+  "expected": [
+    "anim-animacao",
+    "anim-assets",
+    "anim-estilo",
+    "anim-iniciar",
+    "anim-legendas",
+    "anim-mapa",
+    "anim-narracao",
+    "anim-personagem",
+    "anim-roteiro",
+    "anim-sfx",
+    "animador"
+  ],
+  "found": [
+    {
+      "name": "anim-animacao",
+      "description": "Constrói e renderiza as cenas animadas pelo motor de cenas (ficha JSON → cena HyperFrames): personagem em SVG que anda, fala em sincronia com a narração, gesticula e reage, em cenários detalhados, com objetos, textos, efeitos e câmera. Confere sem pisca e entrega a prévia MP4 com a voz. Use em $anim-animacao, depois dos assets, inteiro ou por trecho.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-animacao\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-assets",
+      "description": "Prepara o que as cenas precisam antes de animar: desenha em SVG, o mais detalhado possível e no traço da referência, os cenários, objetos e personagens secundários que faltam; busca logos e prints de páginas públicas; e, só para o que não fica bom em SVG (animais, efeitos orgânicos, comida em close), gera imagens com ferramenta nativa disponível ou prepara o pedido para o ChatGPT. Use em $anim-assets, depois do mapa.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-assets\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-estilo",
+      "description": "Define o estilo visual do canal a partir das referências da pessoa (imagens ou vídeos de animações que ela gosta): traço, espessura, cores, fontes, ritmo e câmera. Grava o perfil (estilo.js, identidade.md, estilo-animacao.md) e aprova com uma cena de teste em SVG bem detalhada. Use em $anim-estilo, depois da anim-iniciar, uma vez por canal.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-estilo\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-iniciar",
+      "description": "Abre um vídeo animado do Estúdio Animado: no modo NOVO organiza a história ou o tema, o estilo de conteúdo, o público e a duração; no modo CÓPIA baixa o vídeo do link, transcreve, tira os quadros-chave e lê a estrutura. Cria o estado e o briefing. Use em $anim-iniciar, chamada pelo $animador.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-iniciar\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-legendas",
+      "description": "Sempre pergunta se o vídeo terá legendas. Se sim, gera legendas sincronizadas com a narração, com o texto exato do roteiro, sem cobrir o personagem nem os textos da tela. Depois exporta o vídeo final (1080p, -14 LUFS para o YouTube, com ou sem legendas) e a versão leve. Use em $anim-legendas, a última etapa.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-legendas\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-mapa",
+      "description": "Planeja cada cena do vídeo animado sem animar nada: o que o personagem faz, cenário, objetos, textos, efeitos, câmera e transições, amarrados às palavras da narração. Aprovado, cada cena vira a ficha do motor de cenas. Lista o que falta desenhar em SVG. Use em $anim-mapa, depois da narração.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-mapa\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-narracao",
+      "description": "Gera a narração do roteiro cena por cena, com o tempo de cada palavra (o relógio de toda a animação): grátis com as vozes neurais da Microsoft (edge-tts) ou com o ElevenLabs (inclusive voz clonada). Junta a narração completa com as pausas e entrega para ouvir. Use em $anim-narracao, depois do roteiro, inteiro ou por trecho.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-narracao\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-personagem",
+      "description": "Cria o personagem principal do canal em SVG animável (anda, fala, gesticula, muda de expressão), no estilo das referências: importando um personagem que a pessoa já tem, ou criando a partir de uma foto (real ou de animação). Também cria os secundários. Use em $anim-personagem, depois da anim-estilo, uma vez por canal (ou quando pedirem um personagem novo).",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-personagem\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-roteiro",
+      "description": "Escreve o roteiro do vídeo animado, dividido em cenas que já pensam na animação. Modo NOVO: a partir da história enviada (adaptada para narração) ou criada do zero a partir do tema, com o guia de roteiro viral e a pesquisa grátis de tendências. Modo CÓPIA: reescreve o vídeo original no tom da pessoa, sem traduzir. Aprovação por partes. Use em $anim-roteiro.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-roteiro\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "anim-sfx",
+      "description": "Coloca efeitos sonoros alinhados às animações (whoosh, pop, impactos, passos, objetos) e música de fundo por parte do vídeo, abaixo da narração, e entrega a prévia com som. Usa sons da Mixkit e músicas de Kevin MacLeod baixados pela pessoa. Use em $anim-sfx, depois da animação, inteiro ou por trecho.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\anim-sfx\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    },
+    {
+      "name": "animador",
+      "description": "Ponto de entrada do Estúdio Animado: faz vídeos todo animados em SVG, com personagem que fala e anda, cenários detalhados, narração, som e legendas. A pessoa escolhe entre um vídeo NOVO (história completa ou só o tema) ou COPIAR um vídeo de outro canal pelo link. Mostra onde o vídeo está e abre a etapa certa. Use em $animador, ao começar ou retomar um vídeo animado, em uma nova conversa, ou quando perguntarem em que pé está.",
+      "path": "C:\\Users\\Petes\\Desktop\\Sistemas\\estudio-animado-codex\\.agents\\skills\\animador\\SKILL.md",
+      "scope": "repo",
+      "enabled": true,
+      "pluginId": null
+    }
+  ],
+  "errors": []
+}

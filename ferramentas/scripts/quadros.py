@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Quadros-chave e folhas de contato de um video, para o Claude ler (fluxo animador).
+"""Quadros-chave e folhas de contato de um video, para o Codex ler (fluxo animador).
 Uso: quadros.py <video> --pasta <saida> [--limiar 0.12] [--longa 5] [--fps 2] [--grade 6x5]
 Um quadro por troca de cena (0,5 s depois do corte, fora da transicao), mais um a cada
 --longa segundos em cena longa. Quadros em 320 px; folhas numeradas com o tempo.

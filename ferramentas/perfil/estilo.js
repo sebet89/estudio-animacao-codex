@@ -1,4 +1,4 @@
-/* Estilo visual do canal (gerado e ajustado na etapa /anim-estilo a partir das referências da pessoa).
+/* Estilo visual do canal (gerado e ajustado na etapa $anim-estilo a partir das referências da pessoa).
  * Lido por pessoa_svg.js, cenarios.js e objetos.js. Mude aqui, não nos desenhos. */
 window.ESTILO = {
   contorno: "#2E2A33",   // cor do traço (contorno de tudo)

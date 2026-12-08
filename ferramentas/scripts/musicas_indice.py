@@ -1,10 +1,11 @@
 """Gera ~/.animador/musicas/indice.json: duração, BPM estimado, energia, clima (pasta), loudness.
 Uso: python musicas_indice.py  (relê tudo; preserva campos editados à mão: clima, tem_voz, obs, pontos_loop)
 """
+from caminhos import animador_home
 import json, os, subprocess, sys
 import numpy as np
 
-M = os.path.expanduser('~/.animador/musicas')
+M = str(animador_home() / '/musicas'.lstrip('/'))
 IDX = os.path.join(M, 'indice.json')
 SR = 11025
 

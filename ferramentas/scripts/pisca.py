@@ -30,7 +30,7 @@ def checar(arq, limiar=0.8):
 
 def main(args):
     if args and args[0] == '--projeto':
-        pj = json.load(open(os.path.join(args[1], '_CLAUDE', 'projeto.json'), encoding='utf-8'))
+        pj = json.load(open(os.path.join(args[1], '_CODEX', 'projeto.json'), encoding='utf-8'))
         lista = [(c, os.path.join(args[1], v['render'])) for c, v in pj['animacao']['cenas'].items()]
     else:
         lista = [(os.path.basename(a), a) for a in args]

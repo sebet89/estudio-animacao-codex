@@ -1,9 +1,9 @@
 # Guia de roteiro para histórias animadas virais
 
-Complemento grátis da etapa /anim-roteiro. Junta o que funciona nos canais de história animada (narrador + personagem, POV, "e se...", vida de alguém, curiosidades contadas como história). Tendência, não regra: a história manda.
+Complemento grátis da etapa $anim-roteiro. Junta o que funciona nos canais de história animada (narrador + personagem, POV, "e se...", vida de alguém, curiosidades contadas como história). Tendência, não regra: a história manda.
 
 ## 1. Antes de escrever: pesquisa (grátis)
-- Rode `python ~/.animador/scripts/tendencias.py "<tema>" --saida _CLAUDE/roteiro/tendencias.md` (yt-dlp, sem conta).
+- Rode `python <ANIMADOR_HOME>/scripts/tendencias.py "<tema>" --saida _CODEX/roteiro/tendencias.md` (yt-dlp, sem conta).
 - Leia os 30 mais vistos: anote os 5 títulos mais fortes, os formatos que se repetem (POV, "um dia na vida", "e se", "por que", ranking) e o que o público já viu demais.
 - Escolha um ângulo que ainda não está saturado: mesmo tema, outro ponto de vista, outro personagem, outro desfecho.
 

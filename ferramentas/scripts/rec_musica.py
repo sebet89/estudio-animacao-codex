@@ -8,13 +8,14 @@ Plano: {"distancia_db": 20, "respiro_db": 3, "denso_db": 2, "fade": 1.5,
   nas pausas >= 1 s (e nas viradas de parte) sobe respiro_db. Rampas de 0,3 s.
 - Fades embutidos no arquivo (fades do CapCut ainda nao validados). Trechos vizinhos se sobrepoem pelo fade: fade cruzado.
 - Faixa mais curta que o trecho: repete com fade cruzado de 2 s.
-Grava _CLAUDE/sfx/musica/muNN <titulo>.wav e _CLAUDE/sfx/musica_vNN.json (clipes para a entrega, volume 1).
+Grava _CODEX/sfx/musica/muNN <titulo>.wav e _CODEX/sfx/musica_vNN.json (clipes para a entrega, volume 1).
 """
+from caminhos import animador_home
 import json, os, re, subprocess, sys
 import numpy as np
 
 SR = 48000
-MUS = os.path.expanduser('~/.animador/musicas')
+MUS = str(animador_home() / '/musicas'.lstrip('/'))
 
 
 def ler_audio(arq):
@@ -71,7 +72,7 @@ def envelope_db(n, t0, pal, plano):
 
 
 def main(pasta, plano_arq):
-    c = os.path.join(pasta, '_CLAUDE')
+    c = os.path.join(pasta, '_CODEX')
     pj = json.load(open(os.path.join(c, 'projeto.json'), encoding='utf-8'))
     plano = json.load(open(plano_arq, encoding='utf-8'))
     voz = pj['narracao']['completa']['lufs']

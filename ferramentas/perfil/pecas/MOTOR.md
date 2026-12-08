@@ -1,6 +1,6 @@
 # Motor de cenas
 
-Ficha JSON por cena → `python ~/.animador/scripts/motor_cena.py <ficha.json> <pasta_da_cena> [--render] [--previa]` → projeto HyperFrames, render versionado (`renders/<id>_vNN.mp4`), conferência de pisca e prévia com a voz.
+Ficha JSON por cena → `python <ANIMADOR_HOME>/scripts/motor_cena.py <ficha.json> <pasta_da_cena> [--render] [--previa]` → projeto HyperFrames, render versionado (`renders/<id>_vNN.mp4`), conferência de pisca e prévia com a voz.
 
 ## Peças
 - `pecas/rig2/rig2.js`: rig hierárquico (osso dentro do osso, giro na junta). API: `pose`, `mao`, `olhos`, `sobrancelhas`, `boca`, `expressao`, `piscar`, `respirar`, `falar`, `andar`, `parar`, `gesto`.
@@ -15,7 +15,7 @@ Ficha JSON por cena → `python ~/.animador/scripts/motor_cena.py <ficha.json> <
 ```json
 {
  "id": "c01", "duracao": 5.9,
- "audio": "<projeto>/_CLAUDE/narracao/c01_v01.mp3", "palavras": "<projeto>/_CLAUDE/narracao/c01_v01.json",
+ "audio": "<projeto>/_CODEX/narracao/c01_v01.mp3", "palavras": "<projeto>/_CODEX/narracao/c01_v01.json",
  "cenario": {"tipo": "ruaComercio"},
  "camera": [{"t": 0, "zoom": 1, "x": 960, "y": 540}, {"t": "palavra:4", "zoom": 1.3, "x": 900, "y": 600, "ease": "back.out(1.2)"}],
  "atores": [{"id": "eu", "rig": "principal", "x": 240, "pes": 800, "escala": 0.33, "fala": true,

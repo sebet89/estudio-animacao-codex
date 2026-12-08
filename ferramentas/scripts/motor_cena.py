@@ -20,10 +20,11 @@ Ficha (tempos em segundos da cena; "palavra:N" = início da N-ésima palavra da 
 }
 Camera: "x","y" = ponto do cenário que fica no centro da tela; "zoom" = escala.
 """
+from caminhos import animador_home
 import json, os, re, shutil, subprocess, sys, glob
 from datetime import datetime
 
-H = os.path.expanduser('~/.animador/perfil')
+H = str(animador_home() / '/perfil'.lstrip('/'))
 HF = 'hyperframes@0.9.23'
 
 
@@ -219,9 +220,9 @@ def renderizar(ficha, pasta, previa):
     w = f' -w {ficha["workers"]}' if ficha.get('workers') else ''  # varios processos podiam divergir no estado (pisca em quadros alternados)
     subprocess.run(f'npx --yes {HF} render{w} -o "{out}"', cwd=pasta, shell=True, check=True)
     print('render', out)
-    # registra a cena no estado do projeto (pasta da cena = <projeto>/_CLAUDE/animacao/cNN)
+    # registra a cena no estado do projeto (pasta da cena = <projeto>/_CODEX/animacao/cNN)
     proj = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(pasta))))
-    if os.path.exists(os.path.join(proj, '_CLAUDE', 'projeto.json')):
+    if os.path.exists(os.path.join(proj, '_CODEX', 'projeto.json')):
         q = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v', '-show_entries', 'stream=nb_read_frames', '-of', 'csv=p=0', out], capture_output=True, text=True)
         rel = os.path.relpath(out, proj).replace(os.sep, '/')
         subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'estado.py'), proj, '--set', 'animacao.cenas.' + ficha['id'], json.dumps({'versao': n, 'render': rel, 'frames': int(q.stdout.strip() or 0), 'projeto': os.path.relpath(pasta, proj).replace(os.sep, '/'), 'status': 'feito'})], capture_output=True)

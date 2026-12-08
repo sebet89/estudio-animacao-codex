@@ -3,10 +3,10 @@
 (-14 LUFS, pico -1 dBTP), com legendas queimadas se houver. Também gera a versão leve (720p, para ver no celular).
 
 Uso: exportar_final.py <pasta> [--audio arquivo.wav] [--legendas arquivo.ass] [--titulo "Nome do vídeo"]
-- Sem --audio: usa a mixagem mais nova de _CLAUDE/sfx/mix_*.wav; se não houver, a narração completa.
+- Sem --audio: usa a mixagem mais nova de _CODEX/sfx/mix_*.wav; se não houver, a narração completa.
 - Vídeo: os renders atuais de cada cena (bloco animacao.cenas), em ordem numérica (c01, c02 ... c117).
 - Áudio: cortado cena a cena (início da cena na narração + duração do render), para não escorregar no fim.
-Grava _CLAUDE/final/<titulo>_vNN.mp4 e _leve.mp4 (versão nova, nunca sobrescreve).
+Grava _CODEX/final/<titulo>_vNN.mp4 e _leve.mp4 (versão nova, nunca sobrescreve).
 """
 import argparse, glob, json, os, re, subprocess, tempfile
 
@@ -15,7 +15,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('pasta'); ap.add_argument('--audio'); ap.add_argument('--legendas'); ap.add_argument('--titulo', default='video')
     a = ap.parse_args()
-    c = os.path.join(a.pasta, '_CLAUDE')
+    c = os.path.join(a.pasta, '_CODEX')
     pj = json.load(open(os.path.join(c, 'projeto.json'), encoding='utf-8'))
     audio = a.audio
     if not audio:

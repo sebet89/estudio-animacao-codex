@@ -3,6 +3,7 @@
 com CRÉDITO OBRIGATÓRIO na descrição. Faixas escolhidas por clima, sem as famosas em memes (que deixam o vídeo com cara de piada).
 Uso: baixar_musicas.py   -> ~/.animador/musicas/<clima>/<Título>.mp3, LICENCAS.md e o índice (musicas_indice.py)
 """
+from caminhos import animador_home
 import os, subprocess, sys, urllib.parse, urllib.request
 FAIXAS = {
  "curioso": [
@@ -42,7 +43,7 @@ FAIXAS = {
   "Sad Trio"
  ]
 }
-RAIZ = os.path.expanduser('~/.animador/musicas')
+RAIZ = str(animador_home() / '/musicas'.lstrip('/'))
 EVITAR = ['Investigations', 'Thinking Music', 'Life of Riley', 'Hidden Agenda', 'Sneaky Snitch', 'Monkeys Spinning Monkeys', 'Fluffing a Duck',
           'Scheming Weasel', 'Local Forecast', 'Quirky Dog', 'Pixel Peeker Polka', 'Merry Go', 'Carefree', 'Wallpaper']
 
@@ -61,16 +62,10 @@ def main():
                 open(dst, 'wb').write(urllib.request.urlopen(req, timeout=120).read()); n += 1
             except Exception as e:
                 print('falhou', t, e)
-    open(os.path.join(RAIZ, 'LICENCAS.md'), 'w', encoding='utf-8').write(
-        '# Músicas
-
-Kevin MacLeod (incompetech.com), CC BY 4.0. Crédito obrigatório na descrição, uma linha por faixa:
-'
-        '"<Título>" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/
-
-'
-        'Evitar (famosas em memes): ' + ', '.join(EVITAR) + '
-')
+    os.makedirs(RAIZ, exist_ok=True)
+    open(os.path.join(RAIZ, 'LICENCAS.md'), 'w', encoding='utf-8').write('Kevin MacLeod (incompetech.com), CC BY 4.0. Crédito obrigatório por faixa: "<Título>" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 http://creativecommons.org/licenses/by/4.0/\n')
+    with open(os.path.join(RAIZ, 'LICENCAS.md'), 'a', encoding='utf-8') as lic:
+        lic.write('Evitar (famosas em memes): ' + ', '.join(EVITAR) + '\n')
     print(n, 'faixas novas')
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'musicas_indice.py')])
 

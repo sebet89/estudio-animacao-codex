@@ -12,13 +12,14 @@ Uso:
 - --fundo: cor do fundo liso a tirar (auto = cor das bordas), se a imagem não tiver transparência.
 Grava ~/.animador/perfil/pecas/rig2/cabeca_<nome>.js e acrescenta <nome> à lista cabecas_lista.js.
 """
+from caminhos import animador_home
 import argparse, json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rec_vetorizar_cabeca import contornos  # mesmo traçado (contorno suavizado + simplificação)
 
-RIG = os.path.expanduser('~/.animador/perfil/pecas/rig2')
+RIG = str(animador_home() / '/perfil/pecas/rig2'.lstrip('/'))
 
 
 def main():

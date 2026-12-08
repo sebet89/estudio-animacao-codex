@@ -5,6 +5,7 @@ Uso: rec_vetorizar_cabeca.py <cabeca.png> <nome> --olhos x1 y x2 [--saida arquiv
   --olhos: centros dos olhos na imagem (x esquerdo, y, x direito) para casar com os olhos do SVG (±88, -545).
 Camadas (de baixo para cima): silhueta (contorno escuro), cabelo, pele, barba. Grava window.CABECAS[nome] = {camadas:[{cor, d}]}.
 """
+from caminhos import animador_home
 import json, os, sys
 import numpy as np
 from PIL import Image, ImageFilter
@@ -50,7 +51,7 @@ def contornos(mask, transf, eps=1.2, area_min=40):
 def main():
     arq, nome = sys.argv[1], sys.argv[2]
     i = sys.argv.index('--olhos'); ox1, oy, ox2 = map(float, sys.argv[i + 1:i + 4])
-    saida = sys.argv[sys.argv.index('--saida') + 1] if '--saida' in sys.argv else os.path.expanduser(f'~/.animador/perfil/pecas/rig2/cabeca_{nome}.js')
+    saida = sys.argv[sys.argv.index('--saida') + 1] if '--saida' in sys.argv else str(animador_home() / f'/perfil/pecas/rig2/cabeca_{nome}.js'.lstrip('/'))
     im = np.asarray(Image.open(arq).convert('RGBA')).astype(int)
     a = im[..., 3] > 128; r, g, b = im[..., 0], im[..., 1], im[..., 2]; L = (r + g + b) / 3
     k = 176 / (ox2 - ox1); cx = (ox1 + ox2) / 2

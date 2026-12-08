@@ -3,7 +3,7 @@
 - placa NVIDIA (CUDA) + WhisperX instalado: transcrever.py (WhisperX, o mais preciso);
 - senão: transcrever_simples.py (faster-whisper, roda em qualquer PC).
 Uso: transcrever_auto.py <audio_ou_video> --saida <json> [--idioma pt] [--contexto "termos"]
-O arquivo é convertido antes para WAV 16 kHz mono (_CLAUDE/... ao lado da saída).
+O arquivo é convertido antes para WAV 16 kHz mono (_CODEX/... ao lado da saída).
 """
 import argparse, os, subprocess, sys
 
@@ -32,6 +32,8 @@ def main():
     else:
         print('motor: faster-whisper (este PC não tem placa NVIDIA com CUDA ou o WhisperX não está instalado)')
         cmd = [sys.executable, os.path.join(AQUI, 'transcrever_simples.py'), wav, a.saida, '--idioma', a.idioma]
+        if a.contexto:
+            cmd += ['--contexto', a.contexto]
     sys.exit(subprocess.run(cmd).returncode)
 
 

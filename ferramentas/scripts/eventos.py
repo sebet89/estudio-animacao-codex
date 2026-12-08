@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Junta os eventos de som do video, com id estavel e palavra dita, e mede a voz.
 
-Uso: eventos.py <pasta do projeto> [arquivo da voz]  ->  grava _CLAUDE/sfx/eventos.json
-Le: _CLAUDE/motion/eventos_som.json, _CLAUDE/camera/eventos_som.json, _CLAUDE/preparar/palavras.json, bloco cortes.
+Uso: eventos.py <pasta do projeto> [arquivo da voz]  ->  grava _CODEX/sfx/eventos.json
+Le: _CODEX/motion/eventos_som.json, _CODEX/camera/eventos_som.json, _CODEX/preparar/palavras.json, bloco cortes.
 Os eventos estao no tempo da sequencia e as palavras no do bruto: as palavras passam pelos segmentos do corte.
 """
 import hashlib, json, os, re, subprocess, sys
@@ -39,7 +39,7 @@ def palavra_em(palavras, t):
 
 
 def main(pasta):
-    c = os.path.join(pasta, '_CLAUDE')
+    c = os.path.join(pasta, '_CODEX')
     os.makedirs(os.path.join(c, 'sfx'), exist_ok=True)
     pal = ler(os.path.join(c, 'preparar', 'palavras.json'), [])
     pal = pal if isinstance(pal, list) else pal['palavras']

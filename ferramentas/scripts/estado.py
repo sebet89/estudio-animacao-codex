@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Le e muda o estado do video (_CLAUDE/projeto.json) sem abrir o arquivo inteiro.
+"""Le e muda o estado do video (_CODEX/projeto.json) sem abrir o arquivo inteiro.
 
   estado.py <pasta> init [--perfil N] [--formato F] [--tipo T]   (fluxo /editar)
   estado.py <pasta> init --fluxo recriar                          (fluxo animador)
@@ -38,7 +38,7 @@ def erro(msg):
 
 
 def arquivo(pasta):
-    return Path(pasta) / "_CLAUDE" / "projeto.json"
+    return Path(pasta) / "_CODEX" / "projeto.json"
 
 
 def ler(pasta):
@@ -93,11 +93,12 @@ def init(pasta, opts):
     if fluxo not in ("editar", "recriar", "animador"):
         erro(f"fluxo invalido: {fluxo}")
     a.parent.mkdir(parents=True, exist_ok=True)
+    valida_campos(opts.get("formato"), opts.get("tipo"))
     if fluxo in ("recriar", "animador"):
         d = {
             "projeto": Path(pasta).resolve().name,
             "fluxo": fluxo,
-            "formato": "horizontal",
+            "formato": opts.get("formato", "horizontal"),
             "fps": 30,
             "ferramentas": {},
             "etapas": {e: "pendente" for e in (ETAPAS_ANIMADOR if fluxo == "animador" else ETAPAS_RECRIAR)},
@@ -151,7 +152,7 @@ def alertas_recriar(d):
 
 
 def aprendizados(pasta):
-    a = Path(pasta) / "_CLAUDE" / "aprendizados.md"
+    a = Path(pasta) / "_CODEX" / "aprendizados.md"
     if not a.exists():
         return 0
     return sum(1 for l in a.read_text(encoding="utf-8").splitlines() if l.startswith("- [ ]"))
@@ -162,7 +163,9 @@ def status(pasta):
     recriar = d.get("fluxo") in ("recriar", "animador")
     if recriar:
         o = d.get("original") or {}
-        print(f"{d.get('projeto')} | {d.get('fluxo')} | {o.get('titulo') or '?'} ({o.get('canal') or '?'}, {o.get('duracao') or '?'})")
+        titulo = d.get('titulo') or o.get('titulo') or d.get('projeto')
+        duracao = ((d.get('narracao') or {}).get('completa') or {}).get('duracao') or o.get('duracao')
+        print(f"{d.get('projeto')} | {d.get('fluxo')} | {d.get('modo') or 'não informado'} | {titulo} | {d.get('formato') or '?'} | {duracao or '?'} s")
     else:
         print(f"{d.get('projeto')} | {d.get('formato') or '?'} | {d.get('tipo') or '?'}")
     print("\nEtapas:")

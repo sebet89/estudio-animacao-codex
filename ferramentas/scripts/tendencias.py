@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Pesquisa grátis do que está funcionando num tema: busca no YouTube pelo yt-dlp (sem conta, sem chave)
-e ordena por visualizações. O Claude lê a lista para estudar ganchos, títulos e formatos antes de escrever o roteiro.
+e ordena por visualizações. O Codex lê a lista para estudar ganchos, títulos e formatos antes de escrever o roteiro.
 
 Uso: tendencias.py "<tema>" [--n 30] [--saida tendencias.md] [--curtos]
 - --curtos: só vídeos de até 3 minutos (Shorts/Reels); sem ele, todos.

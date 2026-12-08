@@ -1,0 +1,13 @@
+{
+  "video": "demo\\_CODEX\\final\\Estudio-Animado-Codex_v01.mp4",
+  "width": 1080,
+  "height": 1920,
+  "fps": "30/1",
+  "duration": "12.933000",
+  "video_frames": "387",
+  "size": "6891944",
+  "video_codec": "h264",
+  "audio_codec": "aac",
+  "decode_errors": 0,
+  "audio_measurement": "Summary:\n\n  Integrated loudness:\n    I:         -14.0 LUFS\n    Threshold: -24.9 LUFS\n\n  Loudness range:\n    LRA:         2.3 LU\n    Threshold: -35.1 LUFS\n    LRA low:   -16.0 LUFS\n    LRA high:  -13.7 LUFS\n\n  True peak:\n    Peak:       -1.0 dBFS\n[out#0/null @ 0000023a2af8e380] video:160KiB audio:2428KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown\nframe=  387 fps=0.0 q=-0.0 Lsize=N/A time=00:00:12.90 bitrate=N/A speed=14.6x elapsed=0:00:00.88"
+}

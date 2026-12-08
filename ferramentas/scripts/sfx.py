@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Do rascunho aos sons alinhados: acha o arquivo, alinha, calcula nivel e trilha, copia para _CLAUDE/sfx e avisa problemas.
+"""Do rascunho aos sons alinhados: acha o arquivo, alinha, calcula nivel e trilha, copia para _CODEX/sfx e avisa problemas.
 
 Uso: sfx.py <pasta do projeto> <rascunho.json> [--fim segundos]
 Rascunho: lista de [evento, t, "pico"|"inicio"|"fim", "categoria/arquivo.wav", camada, ajuste_db, (dur_max opcional)].
-Grava _CLAUDE/sfx/sons_vNN.json (mesmo NN do rascunho). Tempos passam pela funcao unica us() do capcut.py na entrega.
+Grava _CODEX/sfx/sons_vNN.json (mesmo NN do rascunho). Tempos passam pela funcao unica us() do capcut.py na entrega.
 """
+from caminhos import animador_home
 import json, os, re, shutil, subprocess, sys
 
-SONS = os.path.expanduser('~/.animador/sons')
+SONS = str(animador_home() / '/sons'.lstrip('/'))
 # Alvo do trecho mais forte do som (RMS de 100 ms), em dB abaixo da loudness da voz.
 ALVO = dict(whoosh=-15, impacto=-12, grave=-13, riser=-20, pop=-15, clique=-14, teclado=-16, interface=-15, glitch=-18, ding=-16, correto=-16, dinheiro=-15, erro=-15, camera=-15, scratch=-15, humor=-15,
             papel=-16, caneta=-17, relogio=-20, porta=-15, carimbo=-13, passos=-19, risada=-18, ambiente=-26, veiculo=-17, celular=-16)
@@ -16,7 +17,7 @@ TETO_PICO, GANHO_MAX, JANELA_REPETIR = -9.0, 12.0, 20.0
 
 
 def main(pasta, rascunho, fim_video):
-    c = os.path.join(pasta, '_CLAUDE')
+    c = os.path.join(pasta, '_CODEX')
     indice = json.load(open(os.path.join(SONS, 'indice.json'), encoding='utf-8'))
     ev = json.load(open(os.path.join(c, 'sfx', 'eventos.json'), encoding='utf-8'))
     voz = ev['voz']['lufs']
@@ -95,12 +96,13 @@ def main(pasta, rascunho, fim_video):
     for s in sons:
         cats[s['categoria']] = cats.get(s['categoria'], 0) + 1
     print(len(sons), 'sons,', len(trilhas), 'trilhas', cats)
-    print('ganho min/max', min(s['ganho_db'] for s in sons), max(s['ganho_db'] for s in sons))
+    if sons:
+        print('ganho min/max', min(s['ganho_db'] for s in sons), max(s['ganho_db'] for s in sons))
     print('\n'.join(avisos) or 'sem avisos')
 
 
 if __name__ == '__main__':
     args = sys.argv[1:]
-    pj = json.load(open(os.path.join(args[0], '_CLAUDE', 'projeto.json'), encoding='utf-8'))
+    pj = json.load(open(os.path.join(args[0], '_CODEX', 'projeto.json'), encoding='utf-8'))
     fim_v = float(args[args.index('--fim') + 1]) if '--fim' in args else pj['cortes']['duracao']
     main(args[0], args[1], fim_v)

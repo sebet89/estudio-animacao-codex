@@ -6,7 +6,7 @@ Uso: narracao_juntar.py <pasta> [--pausa 0.3] [--pausa-parte 0.8]
 - Usa a versao atual de cada cena (bloco narracao.cenas). A pausa de cada cena vem de
   narracao.cenas.cNN.pausa (se a pessoa pediu uma especifica), senao do padrao (virada de parte = pausa-parte).
 - Cada cena comeca num frame inteiro (tempo30, 30 fps), sem somar arredondamentos.
-- Grava _CLAUDE/narracao/narracao_completa_vNN.wav e a previa .mp3 (versao nova, nunca sobrescreve),
+- Grava _CODEX/narracao/narracao_completa_vNN.wav e a previa .mp3 (versao nova, nunca sobrescreve),
   mede o loudness e grava em narracao.completa: arquivo, duracao, lufs e ini/fim (s e frames) de cada cena.
 """
 import argparse, json, pathlib, re, subprocess, sys
@@ -34,7 +34,7 @@ def main():
     a = ap.parse_args()
 
     proj = pathlib.Path(a.pasta).resolve()
-    pj = json.loads((proj / '_CLAUDE' / 'projeto.json').read_text(encoding='utf-8'))
+    pj = json.loads((proj / '_CODEX' / 'projeto.json').read_text(encoding='utf-8'))
     rot = pj['roteiro']['cenas']
     nar = (pj.get('narracao') or {}).get('cenas') or {}
     faltam = [c for c in rot if c not in nar]
@@ -61,7 +61,7 @@ def main():
         buf[s0:s0 + len(au)] += au
     buf = np.clip(buf, -32768, 32767).astype(np.int16)
 
-    pasta = proj / '_CLAUDE' / 'narracao'
+    pasta = proj / '_CODEX' / 'narracao'
     vs = [int(m.group(1)) for p in pasta.glob('narracao_completa_v*.wav')
           if (m := re.match(r'narracao_completa_v(\d+)\.wav$', p.name))]
     v = max(vs, default=0) + 1
@@ -76,7 +76,7 @@ def main():
     lufs = re.findall(r'I:\s+(-?[\d.]+) LUFS', r.stderr)
     pico = re.findall(r'Peak:\s+(-?[\d.]+) dBFS', r.stderr)
     dur = len(buf) / SR
-    bloco = {'versao': v, 'arquivo': f'_CLAUDE/narracao/{wav.name}', 'previa': f'_CLAUDE/narracao/{mp3.name}',
+    bloco = {'versao': v, 'arquivo': f'_CODEX/narracao/{wav.name}', 'previa': f'_CODEX/narracao/{mp3.name}',
              'duracao': round(dur, 3), 'frames': total_f, 'fps': FPS,
              'lufs': float(lufs[-1]) if lufs else None, 'pico_dbfs': float(pico[-1]) if pico else None,
              'pausa_padrao': a.pausa, 'pausa_parte': a.pausa_parte, 'cenas': linha}

@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Narração GRÁTIS das cenas do roteiro com as vozes neurais da Microsoft (edge-tts), com tempo por palavra.
-Mesmo formato do narrar.py (ElevenLabs): _CLAUDE/narracao/cNN_vNN.mp3 + .json com "palavras" e o estado atualizado.
+Mesmo formato do narrar.py (ElevenLabs): _CODEX/narracao/cNN_vNN.mp3 + .json com "palavras" e o estado atualizado.
 
 Uso: narrar_edge.py <pasta> [--cenas c01,c05-c08] [--voz pt-BR-AntonioNeural] [--velocidade +0%] [--forcar] [--listar-vozes]
 - Voz e velocidade: linha de comando, senão ~/.animador/perfil/voz.md (linhas "- edge_voz: ..." e "- edge_velocidade: ..."),
   senão pt-BR-AntonioNeural a +0%.
 - Só gera cena nova ou com texto mudado, salvo --forcar. Versão nova a cada mudança (nunca sobrescreve).
 """
+from caminhos import animador_home
 import argparse, asyncio, hashlib, json, pathlib, re, subprocess, sys
 
-HOME = pathlib.Path.home() / '.animador'
+HOME = animador_home()
 ESTADO = HOME / 'scripts' / 'estado.py'
 
 
@@ -86,11 +87,11 @@ def main():
                 print(v['ShortName'], v['Gender'])
         return
     proj = pathlib.Path(a.pasta)
-    pj = json.loads((proj / '_CLAUDE' / 'projeto.json').read_text(encoding='utf-8'))
+    pj = json.loads((proj / '_CODEX' / 'projeto.json').read_text(encoding='utf-8'))
     cenas = pj['roteiro']['cenas']; ids = list(cenas)
     voz, vel = voz_padrao()
     voz, vel = a.voz or voz, a.velocidade or vel
-    saida = proj / '_CLAUDE' / 'narracao'; saida.mkdir(parents=True, exist_ok=True)
+    saida = proj / '_CODEX' / 'narracao'; saida.mkdir(parents=True, exist_ok=True)
     narr = (pj.get('narracao') or {}).get('cenas', {})
     for cid in faixa(ids, a.cenas):
         txt = cenas[cid]['narracao']
@@ -111,7 +112,7 @@ def main():
                 'assinatura': sig, 'duracao': round(dur, 3), 'palavras': ws}
         (saida / f'{nome}.json').write_text(json.dumps(info, ensure_ascii=False, indent=1), encoding='utf-8')
         subprocess.run([sys.executable, str(ESTADO), str(proj), '--set', f'narracao.cenas.{cid}',
-                        json.dumps({'versao': v, 'audio': f'_CLAUDE/narracao/{nome}.mp3', 'tempos': f'_CLAUDE/narracao/{nome}.json',
+                        json.dumps({'versao': v, 'audio': f'_CODEX/narracao/{nome}.mp3', 'tempos': f'_CODEX/narracao/{nome}.json',
                                     'duracao': round(dur, 3), 'modelo': 'edge-tts:' + voz}, ensure_ascii=False)], check=True, capture_output=True)
         print(f'{nome}: {dur:.2f}s, {len(ws)} palavras com tempo')
 

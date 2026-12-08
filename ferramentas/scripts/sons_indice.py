@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Gera ~/.animador/sons/indice.json: duracao util, tempo ate o pico, forma, brilho e nivel de cada som. Rode pelo Python do venv (numpy)."""
+from caminhos import animador_home
 import glob, json, os, subprocess
 import numpy as np
 
-RAIZ = os.path.expanduser('~/.animador/sons')
+RAIZ = str(animador_home() / '/sons'.lstrip('/'))
 SR = 48000
 
 

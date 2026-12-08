@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Eventos de som do video recriado: junta os eventos_<cena>.json da animacao no tempo do video inteiro, com id estavel e fala, e mede a voz.
 
-Uso: rec_eventos.py <pasta do projeto>  ->  grava _CLAUDE/sfx/eventos.json (mesmo formato do eventos.py, lido pelo sfx.py)
+Uso: rec_eventos.py <pasta do projeto>  ->  grava _CODEX/sfx/eventos.json (mesmo formato do eventos.py, lido pelo sfx.py)
 Tempo do video = inicio da cena na narracao completa + t do evento. Cada evento guarda a versao da narracao da cena.
 """
 import hashlib, json, os, sys
@@ -10,7 +10,7 @@ from eventos import medir_voz
 
 
 def main(pasta):
-    c = os.path.join(pasta, '_CLAUDE')
+    c = os.path.join(pasta, '_CODEX')
     pj = json.load(open(os.path.join(c, 'projeto.json'), encoding='utf-8'))
     comp = pj['narracao']['completa']
     eventos = []

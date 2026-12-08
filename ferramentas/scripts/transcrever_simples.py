@@ -12,13 +12,21 @@ import argparse, json
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('arquivo'); ap.add_argument('saida'); ap.add_argument('--idioma'); ap.add_argument('--modelo', default='small')
+    ap.add_argument('--device', choices=['auto', 'cpu', 'cuda'], default='auto')
+    ap.add_argument('--contexto')
     a = ap.parse_args()
     from faster_whisper import WhisperModel
+    def transcribe(device):
+        modelo = WhisperModel(a.modelo, device=device, compute_type='int8' if device == 'cpu' else 'float16')
+        segments, info = modelo.transcribe(a.arquivo, language=a.idioma, word_timestamps=True, vad_filter=True, initial_prompt=a.contexto)
+        return list(segments), info  # CUDA errors may occur only when consuming the generator.
+    device = 'cuda' if a.device == 'auto' else a.device
     try:
-        modelo = WhisperModel(a.modelo, device='cuda', compute_type='float16')
-    except Exception:
-        modelo = WhisperModel(a.modelo, device='cpu', compute_type='int8')
-    segs, info = modelo.transcribe(a.arquivo, language=a.idioma, word_timestamps=True, vad_filter=True)
+        segs, info = transcribe(device)
+    except RuntimeError:
+        if a.device != 'auto':
+            raise
+        segs, info = transcribe('cpu')
     palavras, segmentos, texto = [], [], []
     for s in segs:
         segmentos.append({'ini': round(s.start, 3), 'fim': round(s.end, 3), 'texto': s.text.strip()})

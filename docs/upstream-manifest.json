@@ -1,0 +1,316 @@
+{
+  "repository": "https://github.com/luizflb/estudio-animado",
+  "commit": "c047a9bda9974a4bcf5b50271d29dee7e5fe6c6b",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "sha256": "e9794c19e7631cd29b9fd50ee6b2ed1740f8cbcc2349f93a3cb5991e28878d6f",
+      "lines": 2
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "60c9bdd905fcf45ac485c680d32e9773962cf061b6f041dcddd033911558a672",
+      "lines": 3
+    },
+    {
+      "path": "LEIA-ME.md",
+      "sha256": "dc79a4462508f058e7d7e268a2ee3e6ce7cce70aba49e6d7a1dc5b9242fac052",
+      "lines": 64
+    },
+    {
+      "path": "README.md",
+      "sha256": "dc79a4462508f058e7d7e268a2ee3e6ce7cce70aba49e6d7a1dc5b9242fac052",
+      "lines": 64
+    },
+    {
+      "path": "SKILL.md",
+      "sha256": "b9f1e69d76c039a9fbc08009e7d761c6927450ed2b889e6cf99f6e4d7c6d716f",
+      "lines": 57
+    },
+    {
+      "path": "etapas/anim-animacao/SKILL.md",
+      "sha256": "0c269efe294ea670d686366c50af639afbafaaa51b31136d47041deed31f015c",
+      "lines": 51
+    },
+    {
+      "path": "etapas/anim-assets/SKILL.md",
+      "sha256": "605c1e43ce9e57bdd1bcc65964818126cc8cf093454ae72527fbb382171bfe30",
+      "lines": 45
+    },
+    {
+      "path": "etapas/anim-estilo/SKILL.md",
+      "sha256": "9cfb7c378752bb0ae12c12d21b177075a55101cb6b7db8347921cb9d3ea59b14",
+      "lines": 47
+    },
+    {
+      "path": "etapas/anim-iniciar/SKILL.md",
+      "sha256": "fe3d890a021eaba9d622bbc30628acdb7ff7f391fc8338eda6b022615848e71c",
+      "lines": 44
+    },
+    {
+      "path": "etapas/anim-legendas/SKILL.md",
+      "sha256": "3215c687ac73db520e27c9b0428ecfa65f0ba77c8ec29079557cd463e9272222",
+      "lines": 41
+    },
+    {
+      "path": "etapas/anim-mapa/SKILL.md",
+      "sha256": "f91c377d05b8e51b51d5d2d17f73472fcecafd76ef702e95f66abf26f2efa9fc",
+      "lines": 51
+    },
+    {
+      "path": "etapas/anim-narracao/SKILL.md",
+      "sha256": "de8f7b618603eb65f2c7d403b53b98d194281be33a73e6afb47ccb9165b30665",
+      "lines": 47
+    },
+    {
+      "path": "etapas/anim-personagem/SKILL.md",
+      "sha256": "06d237276f6f6c7b0b43ed599d3346a8bc263504bfd849bd0cc10c51270d5fea",
+      "lines": 62
+    },
+    {
+      "path": "etapas/anim-roteiro/SKILL.md",
+      "sha256": "cb6960f0d105809688b0d80275e57cafa1428b46866c849f9d3d405a860a47c6",
+      "lines": 61
+    },
+    {
+      "path": "etapas/anim-sfx/SKILL.md",
+      "sha256": "a9ab12ac25f3d6d785987265c119b63cf753928300c8bed93f495ba677a596cb",
+      "lines": 40
+    },
+    {
+      "path": "ferramentas/guias/roteiro_viral.md",
+      "sha256": "304f8da1fdbf369b041c8202f7b531c8da9e35d3b090c3dd1ac3956c62b293ee",
+      "lines": 45
+    },
+    {
+      "path": "ferramentas/perfil/estilo.js",
+      "sha256": "8b3d235539314a97bd5763d7e457d232554a9073fa2360319fd8b5fed54eca65",
+      "lines": 9
+    },
+    {
+      "path": "ferramentas/perfil/pecas/MOTOR.md",
+      "sha256": "92533069a603ec1acc0b93ac1e7590cc080c9faaf9afb797ebed012ce29aa7c5",
+      "lines": 52
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig/seek_fix.js",
+      "sha256": "40cf1e0c950092c94a1a5849fdf66e37a4e8cb31f7eb45fa4f793a38daf257b2",
+      "lines": 50
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig2/gestos.json",
+      "sha256": "78bbf828b8d8a201be93e86cee71829b50933cef927846474ce867d33474244e",
+      "lines": 54
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig2/pessoa_svg.js",
+      "sha256": "4f2f6bc1797e8f98e1e46149433d5ee2fa1b4b167a25e7707cb5c9d8b72362f6",
+      "lines": 290
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig2/pessoas_svg_def.js",
+      "sha256": "e56b0e4e1f4979e501bd2d65569a57f00c34b48fdcc4e3b4703109777d159755",
+      "lines": 16
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig2/rig2.js",
+      "sha256": "c6550b8dece59ca8b764d4cc0495b70c933d50c196a9b35b6b6e6be334ebf8af",
+      "lines": 249
+    },
+    {
+      "path": "ferramentas/perfil/pecas/rig2/rig_teste_svg.html",
+      "sha256": "5ce95e89e1e59168cd034e9c9d1f4e998720d0b90d1ebeea1062716db78a4030",
+      "lines": 31
+    },
+    {
+      "path": "ferramentas/perfil/pecas/svg/cenarios.js",
+      "sha256": "825ecc0707b490de67327e593e0a0c35a4c0666e52764b985d0eb1775ca7a5e1",
+      "lines": 1970
+    },
+    {
+      "path": "ferramentas/perfil/pecas/svg/cenarios_vertical.js",
+      "sha256": "4e9c051d689ac5d6fb0812be6cee3773fe03a3d7ee4fe737f8d34a7ea9f6379f",
+      "lines": 191
+    },
+    {
+      "path": "ferramentas/perfil/pecas/svg/objetos.js",
+      "sha256": "c3c7766743fef2b9bf10ffa3a96728b2357972778885d2c7c605d205970b19ec",
+      "lines": 1193
+    },
+    {
+      "path": "ferramentas/perfil/voz.md",
+      "sha256": "22aadd808aeaa2764cecb8422e1e69bc730dcb362a50fe18a45ea2b85d7c6252",
+      "lines": 20
+    },
+    {
+      "path": "ferramentas/requirements.txt",
+      "sha256": "6d0d173ec7f0e08ff9563fc8db34d7c83467a31bc812de0e63bcd35024a13369",
+      "lines": 8
+    },
+    {
+      "path": "ferramentas/scripts/baixar_musicas.py",
+      "sha256": "0a763fa0177e9b5f1cb8e719ac3be30a037293a19d0d89538d3ca75b9c6b91b8",
+      "lines": 79
+    },
+    {
+      "path": "ferramentas/scripts/baixar_sons.py",
+      "sha256": "36d38b73b0914e5edcfd5b5c64ac69138228e130a71ac2eedf9114845e155e10",
+      "lines": 198
+    },
+    {
+      "path": "ferramentas/scripts/estado.py",
+      "sha256": "17a1b06f5b97ae36dbc31372b24fe23f09f31445709d06db25ec8b3fab1f3267",
+      "lines": 335
+    },
+    {
+      "path": "ferramentas/scripts/eventos.py",
+      "sha256": "23b554cb4d225b655984a041ad7ad4eaa94d04e8741d12a3d2b58f7ece611a9c",
+      "lines": 63
+    },
+    {
+      "path": "ferramentas/scripts/exportar_final.py",
+      "sha256": "10c873a1630a531b5010f21af078e8f086b94d0efdcab4bd35b880442e937ce9",
+      "lines": 77
+    },
+    {
+      "path": "ferramentas/scripts/frases.py",
+      "sha256": "2b75505b8644b0b2ef8934f0246c537856ec2ee5eadfebdb9ad3c92521a3c913",
+      "lines": 58
+    },
+    {
+      "path": "ferramentas/scripts/legendas_ass.py",
+      "sha256": "d06662e193cd84e6561dd15837e688e9918c6931ff32dcdb197939466bf198af",
+      "lines": 131
+    },
+    {
+      "path": "ferramentas/scripts/motor_cena.py",
+      "sha256": "8f0170a8acb99aead74653b89aba7c6f5fc832b34b144d0a47528126713a6712",
+      "lines": 242
+    },
+    {
+      "path": "ferramentas/scripts/motor_planos.py",
+      "sha256": "9905be9451cc2f045a8e4ff35bf9131cdced84f9e2a83fc20d5de6417263ef85",
+      "lines": 837
+    },
+    {
+      "path": "ferramentas/scripts/motor_shorts.py",
+      "sha256": "03d59346febd3e932f5e0f61e7550e45b510c0fc73ca7ae20389c0ea79e380a6",
+      "lines": 182
+    },
+    {
+      "path": "ferramentas/scripts/musicas_indice.py",
+      "sha256": "c17191008ce72562d40e48b21fe0ffcda15f640e586aa99401508a34b86b0852",
+      "lines": 70
+    },
+    {
+      "path": "ferramentas/scripts/narracao_juntar.py",
+      "sha256": "9cbbe247a6999882a5a4125703400b3ca25433ceb57b5ce6c1f593a01e3e38f0",
+      "lines": 90
+    },
+    {
+      "path": "ferramentas/scripts/narrar.py",
+      "sha256": "8cb15619ca84f704dbaa9ea96df7c09dc6ec9f38dcdc3761a7e539071818c4c5",
+      "lines": 325
+    },
+    {
+      "path": "ferramentas/scripts/narrar_edge.py",
+      "sha256": "c4b1ee1c8ca9be2ce27cbf11b0cf4bf2f40fee4ba8d15a55b16fa80ff97161da",
+      "lines": 120
+    },
+    {
+      "path": "ferramentas/scripts/pisca.py",
+      "sha256": "cbd2feccf15ef18077ad9bf2bcd9558feaeeb35248a2c040f8fd11da7c22c7d7",
+      "lines": 48
+    },
+    {
+      "path": "ferramentas/scripts/quadros.py",
+      "sha256": "123d05be4747b321177361580c5cf8b3e5922942bc7bdc37fbae36e00fdb27c7",
+      "lines": 96
+    },
+    {
+      "path": "ferramentas/scripts/rec_eventos.py",
+      "sha256": "eb6cde46b8c900eab6a554c7274df80396cd70870174c9e800e7a894c0278d19",
+      "lines": 41
+    },
+    {
+      "path": "ferramentas/scripts/rec_folha_pecas.py",
+      "sha256": "c4a2dc2db28aefb56cda3f2e4cef5bef379aa8cbbaa9ec2b1ebac6fbd8676174",
+      "lines": 159
+    },
+    {
+      "path": "ferramentas/scripts/rec_mix.py",
+      "sha256": "5e7d6d994fb8cf1b5391d7f06bf9c11f40a0a324f26161dfc8365559303cc9f7",
+      "lines": 51
+    },
+    {
+      "path": "ferramentas/scripts/rec_musica.py",
+      "sha256": "680a317cf3b534b757d8f6542a2b0527edd22592cfcbb86eb8e5f9eed6e02e1a",
+      "lines": 113
+    },
+    {
+      "path": "ferramentas/scripts/rec_vetorizar_cabeca.py",
+      "sha256": "90a06097af2d4ab38a5b888aabcc62f4852f3de238443bafd6f7ffa99cd12d66",
+      "lines": 74
+    },
+    {
+      "path": "ferramentas/scripts/roteiro_cenas.py",
+      "sha256": "501289c7c4e5468bd00d7ee348a3e9166012384484bf00917c23807f1ff1df44",
+      "lines": 94
+    },
+    {
+      "path": "ferramentas/scripts/sfx.py",
+      "sha256": "9de87f127aa46fe5feb37151edf80640f1aa5e9fdccf7dd7702043645a04b804",
+      "lines": 106
+    },
+    {
+      "path": "ferramentas/scripts/sons_indice.py",
+      "sha256": "6c58d228431b542e3782548afbc5eebf10698e24e06ad226b878f2f2c1d2bd32",
+      "lines": 42
+    },
+    {
+      "path": "ferramentas/scripts/tempo30.py",
+      "sha256": "e142372b12a28a63aff18f42299d6e586212d249d04aa63724fabfb186290853",
+      "lines": 18
+    },
+    {
+      "path": "ferramentas/scripts/tendencias.py",
+      "sha256": "6d6f5104e4f8bcf877da209661bfc77e91304487e1f1fef08d0abc7fe92dcfc8",
+      "lines": 41
+    },
+    {
+      "path": "ferramentas/scripts/transcrever.py",
+      "sha256": "b9c4b5e8103fce1a769f961d3053b51f02373cef8ab98b9d697f6cc392436348",
+      "lines": 110
+    },
+    {
+      "path": "ferramentas/scripts/transcrever_auto.py",
+      "sha256": "eb0e91d5a7e0ddad62dedb7b337319fc6294a7094252f309243bf196969a6b79",
+      "lines": 39
+    },
+    {
+      "path": "ferramentas/scripts/transcrever_simples.py",
+      "sha256": "0a2bc30573a7fa69017e2a0965ec4fc4d5a7d57391edb17795c7b7fc990747d8",
+      "lines": 35
+    },
+    {
+      "path": "ferramentas/scripts/vetorizar_auto.py",
+      "sha256": "78dfeeee09d5bef430d4cb65aa8d11c51ba20374dd464e1bb1c2b510f62309bb",
+      "lines": 91
+    },
+    {
+      "path": "instalar.ps1",
+      "sha256": "9b3ad4ff0e1169d8039c615ec0e3235bdf6061f0eb2c4c93ddc95408da442640",
+      "lines": 73
+    },
+    {
+      "path": "instalar.sh",
+      "sha256": "7dc3690fc5271bb9df7e053978b2879a5aef4a89b30c48680994c5518bf699d5",
+      "lines": 35
+    },
+    {
+      "path": "regras-comuns.md",
+      "sha256": "a62fca2da8576405e4b01424b430bb267b82869167f4bb75c9063defa5225359",
+      "lines": 58
+    }
+  ]
+}

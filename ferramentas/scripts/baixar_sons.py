@@ -3,6 +3,7 @@
 proibido redistribuir o som sozinho, por isso o pacote não traz os arquivos, só esta lista).
 Uso: baixar_sons.py   -> ~/.animador/sons/<categoria>/mkNNNN_nome.wav e o índice (sons_indice.py)
 """
+from caminhos import animador_home
 import os, subprocess, sys, tempfile, urllib.request
 LISTA = [
 "ambiente/mk1191_distant_sea_humming.wav",
@@ -164,7 +165,7 @@ LISTA = [
 "whoosh/mk3161_transition_flying_swoosh.wav",
 "whoosh/mk787_cinematic_whoosh_stutter.wav"
 ]
-RAIZ = os.path.expanduser('~/.animador/sons')
+RAIZ = str(animador_home() / '/sons'.lstrip('/'))
 
 
 def main():
@@ -186,10 +187,8 @@ def main():
             print('falhou', rel, e)
         finally:
             os.remove(tmp)
-    open(os.path.join(RAIZ, 'LICENCAS.md'), 'w', encoding='utf-8').write('# Sons
-
-Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree): uso em vídeos, inclusive comerciais; não redistribuir o som sozinho. O número no nome é o item da Mixkit.
-')
+    os.makedirs(RAIZ, exist_ok=True)
+    open(os.path.join(RAIZ, 'LICENCAS.md'), 'w', encoding='utf-8').write('Mixkit Sound Effects Free License (https://mixkit.co/license/#sfxFree): uso em vídeos, inclusive comerciais; não redistribuir o som sozinho. O número no nome é o item da Mixkit.\n')
     print(novos, 'sons novos')
     subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sons_indice.py')])
 

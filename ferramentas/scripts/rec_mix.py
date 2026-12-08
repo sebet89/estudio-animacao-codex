@@ -20,7 +20,7 @@ def somar(dest, x, ini):
 
 
 def main(pasta, sons_arq, mus_arq, saida):
-    pj = json.load(open(os.path.join(pasta, '_CLAUDE', 'projeto.json'), encoding='utf-8'))
+    pj = json.load(open(os.path.join(pasta, '_CODEX', 'projeto.json'), encoding='utf-8'))
     voz = ler_audio(os.path.join(pasta, pj['narracao']['completa']['arquivo']))
     fim = sum(v['frames'] for v in pj['animacao']['cenas'].values()) / 30
     n = int(round(fim * SR))

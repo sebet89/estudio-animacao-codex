@@ -8,17 +8,18 @@ Uso:
 
 - Sem --cenas: todas. So gera cena nova ou mudada (texto, voz ou ajustes), salvo --forcar.
 - Ajustes: o que vier na linha de comando, senao o que esta em perfil/voz.md, senao o padrao.
-- --teste NOME: grava em _CLAUDE/narracao/teste/<NOME>/ e nao mexe no estado.
+- --teste NOME: grava em _CODEX/narracao/teste/<NOME>/ e nao mexe no estado.
 - --simular: so mostra o que geraria e quantos caracteres gastaria.
 - A fala usa grafia.json (roteiro) e as pronuncias do voz.md; o json guarda as palavras do roteiro
   (o que vai para a legenda), cada uma com o tempo da parte falada correspondente.
 - A chave vem de ~/.animador/.env e nunca e mostrada.
 """
+from caminhos import animador_home
 import argparse, base64, hashlib, json, pathlib, re, subprocess, sys, time
 
 import requests
 
-HOME = pathlib.Path.home() / '.animador'
+HOME = animador_home()
 VOZ_MD = HOME / 'perfil' / 'voz.md'
 ESTADO = HOME / 'scripts' / 'estado.py'
 API = 'https://api.elevenlabs.io/v1/text-to-speech/{voz}/with-timestamps'
@@ -159,8 +160,8 @@ def aparar(orig, dest, corte):
 
 def gravar_estado(proj, cid, nome, v, dur, modelo):
     subprocess.run([sys.executable, str(ESTADO), str(proj), '--set', f'narracao.cenas.{cid}',
-                    json.dumps({'versao': v, 'audio': f'_CLAUDE/narracao/{nome}.mp3',
-                                'tempos': f'_CLAUDE/narracao/{nome}.json', 'duracao': round(dur, 3),
+                    json.dumps({'versao': v, 'audio': f'_CODEX/narracao/{nome}.mp3',
+                                'tempos': f'_CODEX/narracao/{nome}.json', 'duracao': round(dur, 3),
                                 'modelo': modelo}, ensure_ascii=False)],
                    check=True, capture_output=True)
 
@@ -195,7 +196,7 @@ def main():
     a = ap.parse_args()
 
     proj = pathlib.Path(a.pasta).resolve()
-    pj = json.loads((proj / '_CLAUDE' / 'projeto.json').read_text(encoding='utf-8'))
+    pj = json.loads((proj / '_CODEX' / 'projeto.json').read_text(encoding='utf-8'))
     cenas = pj['roteiro']['cenas']
     # Nomes vao escritos como no roteiro: a voz acerta sozinha, e a grafia fonetica
     # (ex.: "Ilon Mask") sai errada. So se troca o que esta nas pronuncias do voz.md (erro ja ouvido).
@@ -203,7 +204,7 @@ def main():
     trocas = dict(pron)
     aj = {**PADRAO, **aj_md, **{k: getattr(a, k) for k in PADRAO if getattr(a, k) is not None}}
 
-    saida = proj / '_CLAUDE' / 'narracao' / ('teste/' + a.teste if a.teste else '')
+    saida = proj / '_CODEX' / 'narracao' / ('teste/' + a.teste if a.teste else '')
     saida.mkdir(parents=True, exist_ok=True)
     ids = list(cenas)
     alvo = faixas(cenas, a.cenas)
